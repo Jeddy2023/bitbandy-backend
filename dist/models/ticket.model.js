@@ -29,6 +29,8 @@ const TicketSchema = new mongoose_1.Schema({
     email: { type: String, required: true },
     event: { type: mongoose_1.Schema.Types.ObjectId, ref: "Event", required: true },
     status: { type: String, enum: ["paid", "used"], required: true, default: "paid" },
-    ticketNumber: { type: Number, required: true }
+    ticketNumber: { type: Number, required: true },
+    transaction: { type: mongoose_1.Schema.Types.ObjectId, ref: "Transaction", index: true },
+    emailedAt: { type: Date }
 }, { timestamps: true });
 exports.Ticket = mongoose_1.default.model("Ticket", TicketSchema);

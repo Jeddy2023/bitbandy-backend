@@ -14,7 +14,7 @@ class CreateEmailSpamDto {
 }
 exports.CreateEmailSpamDto = CreateEmailSpamDto;
 CreateEmailSpamDto.validationSchema = joi_1.default.object({
-    eventId: joi_1.default.string().required().messages({
+    eventId: joi_1.default.string().hex().length(24).required().messages({
         "string.empty": "Event ID is required",
     }),
     email: joi_1.default.string().email().required().messages({

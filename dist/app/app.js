@@ -42,6 +42,8 @@ app.use("/api/v1/paystack", paystack_routes_1.default);
 app.use("/api/v1/email", emailspam_routes_1.default);
 app.use((error, req, res, next) => {
     console.log(error.stack);
+    if (!error.statusCode)
+        return res.status(500).json({ message: "Something went wrong" });
     return res.status(error.statusCode).json({ message: error.message });
 });
 app.use((req, res) => {

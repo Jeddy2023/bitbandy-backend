@@ -9,7 +9,7 @@ class BuyTicketDto {
     constructor(data) {
         this.email = data.email;
         this.eventId = data.eventId;
-        this.quantity = data.quantity;
+        this.quantity = Number(data.quantity);
     }
 }
 exports.BuyTicketDto = BuyTicketDto;
@@ -21,8 +21,8 @@ BuyTicketDto.validationSchema = joi_1.default.object({
         .messages({
         "string.email": "Please provide a valid email address"
     }),
-    eventId: joi_1.default.string().required(),
-    quantity: joi_1.default.number().min(1).required().messages({
+    eventId: joi_1.default.string().hex().length(24).required(),
+    quantity: joi_1.default.number().integer().min(1).required().messages({
         'number.min': 'Quantity must be at least 1',
     }),
 });
