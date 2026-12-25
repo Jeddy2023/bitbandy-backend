@@ -57,4 +57,4 @@ Run the tests with `npm test`. They use an in-memory MongoDB, which is downloade
 
 ## Credits
 
-Built by Jedidiah Ken-Osuh and Alex Osigeli.
+Built by Jedidiah Ken - Osuh and Alex Osigeli.
