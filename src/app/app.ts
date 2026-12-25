@@ -41,6 +41,7 @@ app.use("/api/v1/email", EmailSpamRoutes);
 
 app.use((error: any, req: Request, res: Response, next: NextFunction) => {
   console.log(error.stack);
+  if (!error.statusCode) return res.status(500).json({ message: "Something went wrong" });
   return res.status(error.statusCode).json({ message: error.message });
 });
 

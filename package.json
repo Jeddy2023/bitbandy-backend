@@ -8,7 +8,7 @@
     "start": "ts-node --require esbuild-register dist/server.js",
     "dev": "nodemon src/server.ts",
     "build": "tsc",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --require esbuild-register --test test/access.test.ts test/tickets.test.ts"
   },
   "keywords": [],
   "author": "",
@@ -55,6 +55,7 @@
     "@types/jwt-decode": "^3.1.0",
     "@types/nodemailer": "^6.4.15",
     "jwt-decode": "^4.0.0",
+    "mongodb-memory-server-core": "^10.4.3",
     "nodemon": "^3.1.4"
   }
 }

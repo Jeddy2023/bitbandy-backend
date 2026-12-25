@@ -1,3 +1,5 @@
+import { BuyTicketDto } from "../dto/ticket.dto";
+
 export interface PaystackService {
-  createPaymentSession(amount: number, email: string, eventId: string, quantity: number): Promise<any>;
+  createPaymentSession(dto: BuyTicketDto): Promise<{ authorizationUrl: string, reference: string }>;
 }

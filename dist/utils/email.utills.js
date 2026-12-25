@@ -16,11 +16,13 @@ const transporter = nodemailer_1.default.createTransport({
         pass: process.env.EMAIL_PASS, // Replace with a secure method to store the password
     },
 });
-let compiledTemplate = null;
+const compiledTemplates = new Map();
 const getTemplate = (templatePath) => {
+    let compiledTemplate = compiledTemplates.get(templatePath);
     if (!compiledTemplate) {
         const source = fs_1.default.readFileSync(templatePath, "utf8");
         compiledTemplate = handlebars_1.default.compile(source);
+        compiledTemplates.set(templatePath, compiledTemplate);
     }
     return compiledTemplate;
 };

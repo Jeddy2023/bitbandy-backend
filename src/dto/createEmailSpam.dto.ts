@@ -6,7 +6,7 @@ export class CreateEmailSpamDto {
   name: string;
 
   static validationSchema = Joi.object({
-    eventId: Joi.string().required().messages({
+    eventId: Joi.string().hex().length(24).required().messages({
       "string.empty": "Event ID is required",
     }),
     email: Joi.string().email().required().messages({

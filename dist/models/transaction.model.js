@@ -26,22 +26,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.Transaction = void 0;
 const mongoose_1 = __importStar(require("mongoose"));
 const transactionSchema = new mongoose_1.Schema({
-    amount: {
-        type: Number,
-        required: true,
-    },
-    reference: {
-        type: String,
-        required: true,
-    },
-    status: {
-        type: String,
-        required: true,
-    },
-    timestamp: {
-        type: Date,
-        required: true,
-    },
-});
-const Transaction = mongoose_1.default.model("Transaction", transactionSchema);
-exports.Transaction = Transaction;
+    reference: { type: String, required: true, unique: true },
+    email: { type: String, required: true },
+    event: { type: mongoose_1.Schema.Types.ObjectId, ref: "Event", required: true },
+    quantity: { type: Number, required: true },
+    amount: { type: Number, required: true },
+    status: { type: String, enum: ["pending", "paid", "needs_refund"], required: true, default: "pending" },
+}, { timestamps: true });
+exports.Transaction = mongoose_1.default.model("Transaction", transactionSchema);

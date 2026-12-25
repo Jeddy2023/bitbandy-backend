@@ -13,12 +13,14 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-let compiledTemplate: HandlebarsTemplateDelegate | null = null;
+const compiledTemplates = new Map<string, HandlebarsTemplateDelegate>();
 
 const getTemplate = (templatePath: string): HandlebarsTemplateDelegate => {
+  let compiledTemplate = compiledTemplates.get(templatePath);
   if (!compiledTemplate) {
     const source = fs.readFileSync(templatePath, "utf8");
     compiledTemplate = handlebars.compile(source);
+    compiledTemplates.set(templatePath, compiledTemplate);
   }
   return compiledTemplate;
 };
